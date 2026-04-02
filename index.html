@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FAHIM BRAND - CHAOS ENGINE</title>
+    <style>
+        html, body { margin:0; padding:0; height:100%; width:100%; overflow:hidden; background: #000; }
+        iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; z-index:1; }
+
+        /* FAHIM BRAND Premium Floating Box */
+        .box {
+            width: 170px;
+            background: rgba(5, 5, 15, 0.97);
+            border: 2px solid #ffd700;
+            border-radius: 22px;
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.6), inset 0 0 15px rgba(255, 215, 0, 0.2);
+            color: #fff;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            text-align: center;
+            padding: 20px 5px;
+            position: fixed; 
+            top: 80px; 
+            left: 20px; 
+            z-index: 9999;
+            cursor: move; 
+            user-select: none;
+            backdrop-filter: blur(25px);
+            animation: chaosGlow 4s infinite alternate;
+        }
+
+        @keyframes chaosGlow {
+            0% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); border-color: #ffd700; }
+            100% { box-shadow: 0 0 45px rgba(255, 215, 0, 0.9); border-color: #00ffff; }
+        }
+
+        .title { 
+            font-size: 15px; 
+            font-weight: 900; 
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .period { font-size: 10px; color: #00ffff; font-weight: bold; letter-spacing: 1px; }
+        .timer { font-size: 20px; color: #fff; font-weight: bold; margin: 8px 0; text-shadow: 0 0 10px #00ffff; }
+        
+        #prediction {
+            font-size: 38px; 
+            font-weight: 900; 
+            margin: 15px 0;
+            min-height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .golden-text {
+            background: linear-gradient(135deg, #ffd700 0%, #fff89a 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(255,215,0,1));
+        }
+
+        .calculating { font-size: 11px; color: #ff0055; font-weight: bold; animation: blink 0.5s infinite; }
+        @keyframes blink { 50% { opacity: 0.2; } }
+        
+        .status-footer { 
+            font-size: 9px; 
+            color: #ffd700; 
+            margin-top: 10px; 
+            border-top: 1px dashed rgba(255,215,0,0.4); 
+            padding-top: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe src="https://tkclub2.com/#/register?invitationCode=41654207537"></iframe>
+
+    <div class="box" id="signalBox">
+        <div class="title">FAHIM BRAND</div>
+        <div class="period" id="periodDisplay">CONNECTING...</div>
+        <div class="timer" id="timerDisplay">00s</div>
+        
+        <div id="prediction">WAIT</div>
+        
+        <div class="status-footer">CHAOS THEORY V21 PRO</div>
+    </div>
+
+    <script>
+        const API_URL = "https://mastermindteam.top/api/tkclub/wingo_30sec_history.json";
+        const EULER_NUMBER = 2.718;
+        let lastPeriodCode = "";
+
+        function syncChaos() {
+            const now = new Date();
+            const dhaka = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Dhaka"}));
+            const sec = dhaka.getSeconds();
+            const rem = 30 - (sec % 30);
+            
+            const pIdx = dhaka.getHours() * 120 + dhaka.getMinutes() * 2 + Math.floor(sec / 30);
+            const dateStr = dhaka.toISOString().slice(0, 10).replace(/-/g, '');
+            const currentPeriod = dateStr + "1000" + (10001 + pIdx);
+
+            document.getElementById('periodDisplay').textContent = currentPeriod;
+            document.getElementById('timerDisplay').textContent = rem + "s";
+
+            if (rem >= 28 || rem <= 1) {
+                if (lastPeriodCode !== currentPeriod) {
+                    document.getElementById('prediction').innerHTML = '<span class="calculating">CHAOS SCANNING...</span>';
+                }
+            }
+
+            if (rem === 27 && lastPeriodCode !== currentPeriod) {
+                lastPeriodCode = currentPeriod;
+                calculateChaosSignal(currentPeriod);
+            }
+        }
+
+        async function calculateChaosSignal(periodID) {
+            try {
+                const res = await fetch(API_URL + "?v=" + Date.now());
+                const json = await res.json();
+                
+                if (json && json.data && json.data.list) {
+                    const lastNum = parseInt(json.data.list[0].number);
+                    const periodLastDigit = parseInt(periodID.slice(-1));
+
+                    // --- দ্য চেইওস থিওরি অ্যালগরিদম ---
+                    // সূত্র: (Last Number + 2.718) * (Period Last Digit)
+                    let chaosVal = (lastNum + EULER_NUMBER) * periodLastDigit;
+                    
+                    // দশমিকের আগের শেষ ডিজিট বের করা (Integer part's last digit)
+                    let intPart = Math.floor(chaosVal);
+                    let targetDigit = intPart % 10;
+                    
+                    let prediction = (targetDigit % 2 === 0) ? "BIG" : "SMALL";
+
+                    setTimeout(() => {
+                        const display = document.getElementById('prediction');
+                        display.innerHTML = `<span class="golden-text">${prediction}</span>`;
+                    }, 1500);
+                }
+            } catch (e) {
+                document.getElementById('prediction').textContent = "OFFLINE";
+            }
+        }
+
+        // Draggable Functionality
+        const box = document.getElementById('signalBox');
+        let active = false, startX, startY;
+        box.addEventListener("mousedown", (e) => { startX = e.clientX - box.offsetLeft; startY = e.clientY - box.offsetTop; active = true; });
+        document.addEventListener("mousemove", (e) => { if (active) { box.style.left = (e.clientX - startX) + "px"; box.style.top = (e.clientY - startY) + "px"; } });
+        document.addEventListener("mouseup", () => active = false);
+
+        setInterval(syncChaos, 1000);
+    </script>
+</body>
+</html>
